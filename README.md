@@ -1,14 +1,22 @@
-# viptool 2.8
+# viptool 2.9
 
-Bookmarklet cho trình duyệt điện thoại và máy tính. Hồ sơ có sẵn: **HI88, NEW88, F8BET, Shbet, MB66, 789BET, QQ88, cm88, SC88**. Sáu hồ sơ đầu dùng luồng cũ; QQ88 dùng luồng riêng; cm88 và SC88 dùng chung luồng đăng ký/PIN/ngân hàng/SĐT với cấu hình riêng cho từng site. Cấu hình của các site được lưu độc lập. Tool thao tác trên trang đang mở; tên miền của website không bị gắn cứng trong mã.
+Bookmarklet cho trình duyệt điện thoại và máy tính. Hồ sơ có sẵn: **HI88, NEW88, F8BET, Shbet, MB66, 789BET, QQ88, cm88, SC88 + C168**. Sáu hồ sơ đầu dùng luồng cũ; QQ88 dùng luồng riêng; cm88 và SC88 dùng chung luồng đăng ký/PIN/ngân hàng/SĐT với cấu hình riêng cho từng site. Cấu hình của các site được lưu độc lập. Tool thao tác trên trang đang mở; tên miền của website không bị gắn cứng trong mã.
 
 **Trang cài đặt:** https://ltaenn.github.io/viptool/
 
 ```javascript
-javascript:import('https://ltaenn.github.io/viptool/i.js?v=2.8').then(m=>m.o())
+javascript:import('https://ltaenn.github.io/viptool/i.js?v=2.9').then(m=>m.o())
 ```
 
 Mã bookmarklet dài **79 ký tự**. Mã giao diện và bộ điều khiển được nạp từ GitHub Pages bằng ES module. Mở lại bookmarklet sẽ mở bảng đang có; đóng rồi mở lại vẫn hoạt động dù module đã được trình duyệt cache.
+
+## Bản 2.9 — @xumbo999
+
+Hồ sơ SC88 đổi tên thành **SC88 + C168**, giữ mã site sc88 và cấu hình cũ. Tool luôn chạy trên website đang mở; bỏ lựa chọn chạy thử. Các ô nhập nhận đầy đủ giá trị một lần qua input/change, không gõ từng ký tự; bỏ cấu hình tốc độ và tên miền. Bàn phím PIN của website vẫn nhận từng phím số vì giao diện đó không phải ô nhập văn bản.
+
+CAPTCHA được chờ ở mọi site và mọi bước, không tính thời gian người dùng giải vào timeout. Tool thu nhỏ để người dùng tự giải, tiếp tục khi khung hoàn tất hoặc người dùng bấm Tôi đã giải xong. Tool không giải CAPTCHA hay tự nhập OTP.
+
+Trong Tiến trình, **Bỏ qua bước này** hủy phần chờ của bước hiện tại và đi tiếp. Khi bước gặp lỗi, tool giữ tại bước đó để người dùng có thể làm thủ công rồi bỏ qua hoặc dừng. Bước bỏ qua được ghi riêng trong timeline và kết quả; không được báo là tool đã xác minh thành công. Tạm dừng vẫn có thể bỏ qua bước hiện tại. Dữ liệu và tiến trình bỏ qua được giữ khi khôi phục. Các phần bên dưới mô tả lịch sử phát hành trước.
 
 ## Cài đặt
 

@@ -1,8 +1,6 @@
 {
-  "label": "SC88",
+  "label": "SC88 + C168",
   "flow": "cm88",
-  "origin": "",
-  "speed": 70,
   "pinKeyEvent": "auto",
   "auto": {
     "username": true,
