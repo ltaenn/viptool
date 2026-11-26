@@ -5,10 +5,10 @@ Bookmarklet cho trình duyệt điện thoại và máy tính. Hồ sơ có sẵ
 **Trang cài đặt:** https://ltaenn.github.io/viptool/
 
 ```javascript
-javascript:import('https://ltaenn.github.io/viptool/i.js').then(m=>m.o())
+javascript:import('https://ltaenn.github.io/viptool/i.js?v=2.8').then(m=>m.o())
 ```
 
-Mã bookmarklet dài **73 ký tự**. Mã giao diện và bộ điều khiển được nạp từ GitHub Pages bằng ES module. Mở lại bookmarklet sẽ mở bảng đang có; đóng rồi mở lại vẫn hoạt động dù module đã được trình duyệt cache.
+Mã bookmarklet dài **79 ký tự**. Mã giao diện và bộ điều khiển được nạp từ GitHub Pages bằng ES module. Mở lại bookmarklet sẽ mở bảng đang có; đóng rồi mở lại vẫn hoạt động dù module đã được trình duyệt cache.
 
 ## Cài đặt
 
@@ -53,7 +53,7 @@ Nếu website tự gửi đăng ký sau khi bạn giải, tool đợi kết qu�
 
 Thêm hồ sơ **SC88** theo luồng CM88: 22 bước đầy đủ, 18 bước thêm ngân hàng, 3 bước điền đăng ký. Bước mở Tài khoản bấm trực tiếp `div[role="tab"].ui-tabbar-item` có nội dung **Tôi**, theo HTML được cung cấp; không phụ thuộc các class được sinh như `_tabbar-item_p60ym_113`. Cấu hình SC88 độc lập với CM88, lưu tại `sc88-config.json`. Nhận diện SC88 qua tên miền sc88mox6er.com hoặc ảnh tải từ tên miền này; vẫn chọn site thủ công được. Giữ thuộc tính `flow` khi nhập JSON.
 
-**Giữ nguyên dấu trang import i.js ở trên.** Sau khi cập nhật, tải lại trang website rồi mở lại dấu trang để tránh dùng module đã cache trong tài liệu hiện tại. Các tên module tương thích cũ vẫn giữ phiên bản trước.
+Dấu trang cũ import i.js vẫn tương thích. Sau khi cập nhật, tải lại trang website rồi mở lại dấu trang. Nếu tool vẫn hiện 2.7, thay URL của dấu trang hiện tại bằng mã ở trên có `?v=2.8` để tải bản mới, kể cả trong tab đã nạp module cũ. Các tên module tương thích cũ vẫn giữ phiên bản trước.
 
 Đã kiểm tra bằng Chromium trên trang mẫu: đúng tab Tôi, class thay đổi, bản sao ẩn, trùng tab hiển thị, tách cấu hình CM88/SC88, luồng của các site cũ, nhập JSON, lưu cấu hình và mở lại tool. Chưa chạy toàn bộ quy trình trên tài khoản SC88 thật. Giữ các route theo dõi xác nhận của CM88; thao tác qua giao diện, không tự gửi API tài khoản.
 
