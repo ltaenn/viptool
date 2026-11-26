@@ -1,6 +1,6 @@
-# viptool 2.7
+# viptool 2.8
 
-Bookmarklet cho trình duyệt điện thoại và máy tính. Hồ sơ có sẵn: **HI88, NEW88, F8BET, Shbet, MB66, 789BET, QQ88, cm88**. Sáu hồ sơ đầu dùng luồng cũ; QQ88 và otpokvip dùng luồng riêng. Cấu hình của các site được lưu độc lập. Tool thao tác trên trang đang mở; tên miền của website không bị gắn cứng trong mã.
+Bookmarklet cho trình duyệt điện thoại và máy tính. Hồ sơ có sẵn: **HI88, NEW88, F8BET, Shbet, MB66, 789BET, QQ88, cm88, SC88**. Sáu hồ sơ đầu dùng luồng cũ; QQ88 dùng luồng riêng; cm88 và SC88 dùng chung luồng đăng ký/PIN/ngân hàng/SĐT với cấu hình riêng cho từng site. Cấu hình của các site được lưu độc lập. Tool thao tác trên trang đang mở; tên miền của website không bị gắn cứng trong mã.
 
 **Trang cài đặt:** https://ltaenn.github.io/viptool/
 
@@ -48,6 +48,14 @@ Trong bước đăng ký, tool nhận diện một số khung CAPTCHA thông d�
 Khi có CAPTCHA, bảng tool thu nhỏ, hiển thị trạng thái Chờ CAPTCHA và không tính thời gian người dùng giải vào giới hạn chờ thao tác. Bạn tự giải trên website; tool tiếp tục khi thấy khung biến mất hoặc token hoàn tất. Nếu thư viện vẫn giữ khung sau khi giải, bấm **Tôi đã giải xong** trên thông báo của tool để tiếp tục kiểm tra. Có thể bấm Dừng ngay khi đang chờ.
 
 Nếu website tự gửi đăng ký sau khi bạn giải, tool đợi kết quả; không gửi lại khi đã nhận thành công. Nếu website từ chối rõ vì CAPTCHA sai và chưa gửi lại, tool chỉ thử lại sau khi người dùng hoàn tất CAPTCHA. CAPTCHA có cấu trúc riêng chưa nhận diện được có thể cần bổ sung mẫu. Không thử giải CAPTCHA tự động.
+
+## SC88 — bản 2.8
+
+Thêm hồ sơ **SC88** theo luồng CM88: 22 bước đầy đủ, 18 bước thêm ngân hàng, 3 bước điền đăng ký. Bước mở Tài khoản bấm trực tiếp `div[role="tab"].ui-tabbar-item` có nội dung **Tôi**, theo HTML được cung cấp; không phụ thuộc các class được sinh như `_tabbar-item_p60ym_113`. Cấu hình SC88 độc lập với CM88, lưu tại `sc88-config.json`. Nhận diện SC88 qua tên miền sc88mox6er.com hoặc ảnh tải từ tên miền này; vẫn chọn site thủ công được. Giữ thuộc tính `flow` khi nhập JSON.
+
+**Giữ nguyên dấu trang import i.js ở trên.** Sau khi cập nhật, tải lại trang website rồi mở lại dấu trang để tránh dùng module đã cache trong tài liệu hiện tại. Các tên module tương thích cũ vẫn giữ phiên bản trước.
+
+Đã kiểm tra bằng Chromium trên trang mẫu: đúng tab Tôi, class thay đổi, bản sao ẩn, trùng tab hiển thị, tách cấu hình CM88/SC88, luồng của các site cũ, nhập JSON, lưu cấu hình và mở lại tool. Chưa chạy toàn bộ quy trình trên tài khoản SC88 thật. Giữ các route theo dõi xác nhận của CM88; thao tác qua giao diện, không tự gửi API tài khoản.
 
 ## Đổi tên hồ sơ sang cm88 — bản 2.7
 
@@ -331,7 +339,7 @@ CAPTCHA được chờ theo mô tả ở trên và cần người dùng tự gi�
 
 ## Các file
 
-- `i.js`: ES module 2.7 cho bookmarklet ngắn; URL mới để tránh cache bản cũ.
+- `i.js`: ES module 2.8 cho bookmarklet ngắn, thêm SC88 theo luồng CM88.
 - `h.js`: tên module 2.6, được giữ tương thích.
 - `g.js`: tên module 2.5, được giữ tương thích.
 - `f.js`: tên module 2.4, được giữ tương thích.
