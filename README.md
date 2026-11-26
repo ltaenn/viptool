@@ -1,11 +1,11 @@
-# viptool 2.6
+# viptool 2.7
 
-Bookmarklet cho trình duyệt điện thoại và máy tính. Hồ sơ có sẵn: **HI88, NEW88, F8BET, Shbet, MB66, 789BET, QQ88, otpokvip**. Sáu hồ sơ đầu dùng luồng cũ; QQ88 và otpokvip dùng luồng riêng. Cấu hình của các site được lưu độc lập. Tool thao tác trên trang đang mở; tên miền của website không bị gắn cứng trong mã.
+Bookmarklet cho trình duyệt điện thoại và máy tính. Hồ sơ có sẵn: **HI88, NEW88, F8BET, Shbet, MB66, 789BET, QQ88, cm88**. Sáu hồ sơ đầu dùng luồng cũ; QQ88 và otpokvip dùng luồng riêng. Cấu hình của các site được lưu độc lập. Tool thao tác trên trang đang mở; tên miền của website không bị gắn cứng trong mã.
 
 **Trang cài đặt:** https://ltaenn.github.io/viptool/
 
 ```javascript
-javascript:import('https://ltaenn.github.io/viptool/h.js').then(m=>m.o())
+javascript:import('https://ltaenn.github.io/viptool/i.js').then(m=>m.o())
 ```
 
 Mã bookmarklet dài **73 ký tự**. Mã giao diện và bộ điều khiển được nạp từ GitHub Pages bằng ES module. Mở lại bookmarklet sẽ mở bảng đang có; đóng rồi mở lại vẫn hoạt động dù module đã được trình duyệt cache.
@@ -48,6 +48,14 @@ Trong bước đăng ký, tool nhận diện một số khung CAPTCHA thông d�
 Khi có CAPTCHA, bảng tool thu nhỏ, hiển thị trạng thái Chờ CAPTCHA và không tính thời gian người dùng giải vào giới hạn chờ thao tác. Bạn tự giải trên website; tool tiếp tục khi thấy khung biến mất hoặc token hoàn tất. Nếu thư viện vẫn giữ khung sau khi giải, bấm **Tôi đã giải xong** trên thông báo của tool để tiếp tục kiểm tra. Có thể bấm Dừng ngay khi đang chờ.
 
 Nếu website tự gửi đăng ký sau khi bạn giải, tool đợi kết quả; không gửi lại khi đã nhận thành công. Nếu website từ chối rõ vì CAPTCHA sai và chưa gửi lại, tool chỉ thử lại sau khi người dùng hoàn tất CAPTCHA. CAPTCHA có cấu trúc riêng chưa nhận diện được có thể cần bổ sung mẫu. Không thử giải CAPTCHA tự động.
+
+## Đổi tên hồ sơ sang cm88 — bản 2.7
+
+Hồ sơ okotp/otpokvip nay hiển thị là **cm88** với mã site và flow cm88. Giữ bộ nhận diện account, userpass, realName, nút Đăng ký và nút Tài Khoản cùng luồng PIN/bank/SĐT cũ. Tự chuyển cấu hình localStorage và tiến trình sessionStorage của okotp/otpokvip; JSON mang tên cũ cũng được nhận và đổi sang cm88. File cm88-config.json là cấu hình chung mới. Các cấu hình gán thêm tại máy được giữ khi chuyển tên.
+
+Đã đọc lại trực tiếp Chrome DevTools của LDPlayer ở trang đăng ký hiện tại, xác nhận ba input và hai nút cùng ID insideRegisterSubmitClick, với một bản trong panel inactive. Mã frontend hiện tại vẫn gửi Đăng ký qua onTap xuất phát từ mousedown/touchstart, API POST /hall/api/member/register. Cấu hình không gắn cứng tên miền API, vì domain API thực tế có thể thay đổi. Đây là dữ liệu đọc từ DOM/source hiện tại, không phải lần tạo tài khoản thật mới.
+
+Giữ khoảng nghỉ 2 giây, chờ người dùng tự giải CAPTCHA, icon kéo thả và kết thúc sau khi lưu bank rồi điền SĐT. Chế độ Điền đăng ký chỉ điền ba ô, không gửi tài khoản. Các phần lịch sử dưới đây dùng tên otpokvip để ghi lại bản cũ; trong giao diện mới dùng cm88.
 
 ## Giao diện mượt và icon di chuyển — bản 2.6
 
@@ -323,7 +331,8 @@ CAPTCHA được chờ theo mô tả ở trên và cần người dùng tự gi�
 
 ## Các file
 
-- `h.js`: ES module 2.6 cho bookmarklet ngắn; URL mới để tránh cache bản cũ.
+- `i.js`: ES module 2.7 cho bookmarklet ngắn; URL mới để tránh cache bản cũ.
+- `h.js`: tên module 2.6, được giữ tương thích.
 - `g.js`: tên module 2.5, được giữ tương thích.
 - `f.js`: tên module 2.4, được giữ tương thích.
 - `e.js`: tên module 2.3, được giữ tương thích.
@@ -350,4 +359,4 @@ CAPTCHA được chờ theo mô tả ở trên và cần người dùng tự gi�
 - `bank-list.json`: danh sách ngân hàng.
 - `otpokvip-keypad-config.json`: cấu hình đã thêm khung bàn phím, các phím số và kiểu chạm/click.
 
-Để đổi nơi lưu mã, đưa các file lên hosting HTTPS, rồi tạo bookmarklet theo URL mới của `h.js`. Trang cài đặt tự lấy URL module theo địa chỉ HTTPS hiện tại. Hosting cần trả JavaScript với MIME phù hợp và cho phép CORS để module được nạp từ website khác. GitHub Pages đã được chọn cho bản này.
+Để đổi nơi lưu mã, đưa các file lên hosting HTTPS, rồi tạo bookmarklet theo URL mới của `i.js`. Trang cài đặt tự lấy URL module theo địa chỉ HTTPS hiện tại. Hosting cần trả JavaScript với MIME phù hợp và cho phép CORS để module được nạp từ website khác. GitHub Pages đã được chọn cho bản này.
