@@ -1,14 +1,18 @@
-# viptool 3.0
+# viptool 3.0.1
 
 Bookmarklet cho trình duyệt điện thoại và máy tính. Hồ sơ có sẵn: **HI88, NEW88, F8BET, Shbet, MB66, 789BET, QQ88, cm88, SC88 + C168**. Sáu hồ sơ đầu dùng luồng cũ; QQ88 dùng luồng riêng; cm88 và SC88 dùng chung luồng đăng ký/PIN/ngân hàng/SĐT với cấu hình riêng cho từng site. Cấu hình của các site được lưu độc lập. Tool thao tác trên trang đang mở; tên miền của website không bị gắn cứng trong mã.
 
 **Trang cài đặt:** https://ltaenn.github.io/viptool/
 
 ```javascript
-javascript:import('https://ltaenn.github.io/viptool/i.js?v=3.0').then(m=>m.o())
+javascript:import('https://ltaenn.github.io/viptool/i.js?v=3.0.1').then(m=>m.o())
 ```
 
-Mã bookmarklet dài **79 ký tự**. Mã giao diện và bộ điều khiển được nạp từ GitHub Pages bằng ES module. Mở lại bookmarklet sẽ mở bảng đang có; đóng rồi mở lại vẫn hoạt động dù module đã được trình duyệt cache.
+Mã bookmarklet dài **81 ký tự**. Mã giao diện và bộ điều khiển được nạp từ GitHub Pages bằng ES module. Mở lại bookmarklet sẽ mở bảng đang có; đóng rồi mở lại vẫn hoạt động dù module đã được trình duyệt cache.
+
+## Bản 3.0.1
+
+Sửa màu chữ trong danh sách chọn site để hiển thị rõ khi trình duyệt dùng nền menu trắng. Gỡ PKWIN khỏi cả bookmark và extension, tự loại cấu hình cũ đã lưu và không khôi phục tác vụ của hồ sơ đã gỡ. Còn 16 site. Những mục bên dưới ghi lại lịch sử phiên bản trước.
 
 ## Bản 3.0 — extension và bookmark
 
