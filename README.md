@@ -1,14 +1,22 @@
-# viptool 2.9
+# viptool 3.0
 
 Bookmarklet cho trình duyệt điện thoại và máy tính. Hồ sơ có sẵn: **HI88, NEW88, F8BET, Shbet, MB66, 789BET, QQ88, cm88, SC88 + C168**. Sáu hồ sơ đầu dùng luồng cũ; QQ88 dùng luồng riêng; cm88 và SC88 dùng chung luồng đăng ký/PIN/ngân hàng/SĐT với cấu hình riêng cho từng site. Cấu hình của các site được lưu độc lập. Tool thao tác trên trang đang mở; tên miền của website không bị gắn cứng trong mã.
 
 **Trang cài đặt:** https://ltaenn.github.io/viptool/
 
 ```javascript
-javascript:import('https://ltaenn.github.io/viptool/i.js?v=2.9').then(m=>m.o())
+javascript:import('https://ltaenn.github.io/viptool/i.js?v=3.0').then(m=>m.o())
 ```
 
 Mã bookmarklet dài **79 ký tự**. Mã giao diện và bộ điều khiển được nạp từ GitHub Pages bằng ES module. Mở lại bookmarklet sẽ mở bảng đang có; đóng rồi mở lại vẫn hoạt động dù module đã được trình duyệt cache.
+
+## Bản 3.0 — extension và bookmark
+
+Thêm J88, U888, ABC88, PKWIN, OPEN88, XX88, 88CLB và 8KBET từ các bộ nhận diện form trong extension tham chiếu. Tổng cộng 17 hồ sơ. Giữ data 8 cột cũ, không có mật khẩu khóa extension; chọn site theo trang đang mở và không mở link mời/khuyến mãi. Extension cho phép đưa data từ popup vào tool trên trang. Bookmark dùng cùng bộ hồ sơ.
+
+File tham chiếu không có endpoint API đăng ký/ngân hàng; nó thao tác bằng XPath và chuyển giữa /Account/ChangeMoneyPassword, /Financial?type=withdraw, /m/withdraw trên cùng origin. Bản này chuyển các bộ nhận diện đó sang luồng viptool, giữ việc chờ CAPTCHA do người dùng tự giải và chờ xác nhận UI. Không dùng dịch vụ giải CAPTCHA hoặc PIN cố định của bản tham chiếu. Email/ngày sinh bắt buộc được người dùng điền trực tiếp trên website; định dạng data không thêm cột.
+
+Đã kiểm tra các site mới trên trang mô phỏng, không đăng ký hoặc gắn ngân hàng thật trong phiên này. Tên miền/HTML trong file tham chiếu có thể đã thay đổi. Khi bản bookmark chuyển trang, mở lại dấu trang và Tiếp tục; extension tự hiện lại sau reload.
 
 ## Bản 2.9 — @xumbo999
 

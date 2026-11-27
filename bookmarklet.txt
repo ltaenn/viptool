@@ -1,1 +1,1 @@
-javascript:import('https://ltaenn.github.io/viptool/i.js?v=2.9').then(m=>m.o())
+javascript:import('https://ltaenn.github.io/viptool/i.js?v=3.0').then(m=>m.o())
